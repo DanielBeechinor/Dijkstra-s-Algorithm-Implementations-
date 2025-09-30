@@ -1,0 +1,264 @@
+Overview:
+    The data was gathered from dijkstras.py in the if __name__ == '__main__': block
+    each function call refers to a different part of the assignment as named
+    uncomment the function call and run the program to get the data for each question
+    Q3 -> Q6 will each print out numbers counting up to an arbitrary cut off point specified in the
+    given functions for look to make sure that the code is running and not stuck looping this may take a while to appear
+    for some of the more time consuming tasks. Data will be printed out when the function finishes.
+
+    The raw data from each of these functions needed for the report are at the bottom of this file 
+    however each individual question includes some of the more important results to make it a bit cleaner
+
+
+Question Three
+
+Significant Data Points:
+n and m = 10 average time = 0.0006713390350341797 average path length = 10.0
+n and m = 20 average time = 0.003299975395202637 average path length = 20.4 
+n and m = 30 average time = 0.01021592617034912 average path length = 30.6  
+n and m = 40 average time = 0.02267608642578125 average path length = 41.6
+n and m = 50 average time = 0.04260516166687012 average path length = 52.0
+n and m = 60 average time = 0.07155702114105225 average path length = 61.8
+n and m = 70 average time = 0.11377053260803223 average path length = 73.4
+n and m = 80 average time = 0.16316144466400145 average path length = 82.6
+n and m = 90 average time = 0.24177243709564208 average path length = 93.4
+n and m = 100 average time = 0.32423183917999265 average path length = 104.6
+n and m = 110 average time = 0.43232088088989257 average path length = 115.8
+n and m = 115 average time = 0.49227375984191896 average path length = 118.4
+n and m = 120 average time = 0.5622331142425537 average path length = 125.2
+n and m = 124 average time = 0.6051367044448852 average path length = 130.0
+
+I chose to use an unsorted python list APQ for this implementation of Dijkstra's algorithm 
+I also used an algorithm which checked to see if it had found a target node and would stop when the target was found
+leading to the increased speed at smaller sizes
+
+We can see that each time the size of the grid graph increased by 10 there is a noticable increase in 
+time taken to find the tarket node. The magnitute of these is much greater at smaller sizes due to my implementation but 
+smooths out around 40 <-> 50 where it takes around 33% longer each jump
+
+We can acount for the increase with the amount of removals being performed on the unsorted list. Its the most expensive operation
+in the algorithm and we have to take out an increasing number of new nodes each time n increases. 
+
+
+Question Four 
+
+Significant Data Points (A negative time difference favours the Specific path algorithm):
+At position [25][25] Specific Path Dijkstras took: 0.08099627494812012 All Nodes Dijkstras took: 19.740354537963867  -> diff: -19.659358263015747
+At position [50][50] Specific Path Dijkstras took: 0.5120961666107178 All Nodes Dijkstras took: 20.31655192375183  -> diff: -19.804455757141113
+At position [75][75] Specific Path Dijkstras took: 1.5361576080322266 All Nodes Dijkstras took: 20.994757652282715  -> diff: -19.45860004425049
+At position [175][175] Specific Path Dijkstras took: 19.35288691520691 All Nodes Dijkstras took: 29.71923804283142  -> diff: -10.366351127624512
+At position [250][250] Specific Path Dijkstras took: 39.03424143791199 All Nodes Dijkstras took: 38.72389817237854  -> diff: 0.31034326553344727
+At position [350][350] Specific Path Dijkstras took: 26.285877466201782 All Nodes Dijkstras took: 26.724612951278687  -> diff: -0.4387354850769043
+At position [450][450] Specific Path Dijkstras took: 20.54499578475952 All Nodes Dijkstras took: 20.703905820846558  -> diff: -0.15891003608703613
+
+At the beginning when the target is close to the starting point of the graph the algorithm that checks if the target has 
+been found finished much faster than the all nodes algorithm. This holds from [25][25] --> [250][250] seeing diminishing 
+returns as the distance from target increases. At [250][250] we see the first time the all nodes algorithm finishes before 
+the Specific Path algorithm. The two then are roughly equal for the rest of the tests. The reason for this is since we are 
+getting further away from the target with each test the time we spend after finding the target becomes less significant 
+compared to the time checking all the nodes from our starting point trying to find the target.
+
+Question Five
+
+Significant Data Points (Positive time difference favours binary heap APQ)
+At position [25][25] Unsorted List APQ Dijkstras took: 0.08700275421142578 Binary Heap APQ Dijkstras took: 0.060999155044555664  -> diff: 0.026003599166870117
+At position [50][50] Unsorted List APQ Dijkstras took: 0.5110268592834473 Binary Heap APQ Dijkstras took: 0.2499990463256836  -> diff: 0.26102781295776367
+At position [75][75] Unsorted List APQ Dijkstras took: 1.6423745155334473 Binary Heap APQ Dijkstras took: 0.6540324687957764  -> diff: 0.9883420467376709
+At position [100][100] Unsorted List APQ Dijkstras took: 4.0578155517578125 Binary Heap APQ Dijkstras took: 1.332395315170288  -> diff: 2.7254202365875244
+At position [125][125] Unsorted List APQ Dijkstras took: 6.9188292026519775 Binary Heap APQ Dijkstras took: 2.065002679824829  -> diff: 4.853826522827148
+At position [150][150] Unsorted List APQ Dijkstras took: 12.739469289779663 Binary Heap APQ Dijkstras took: 3.45212459564209  -> diff: 9.287344694137573
+At position [175][175] Unsorted List APQ Dijkstras took: 20.64204239845276 Binary Heap APQ Dijkstras took: 5.642696857452393  -> diff: 14.999345541000366
+At position [200][200] Unsorted List APQ Dijkstras took: 33.11456227302551 Binary Heap APQ Dijkstras took: 8.222901344299316  -> diff: 24.891660928726196
+At position [225][225] Unsorted List APQ Dijkstras took: 40.3842933177948 Binary Heap APQ Dijkstras took: 9.217137336730957  -> diff: 31.167155981063843
+
+As the distance from the target increases the unsorted list APQ implementation begins to take significantly longer than the 
+Binary Heap APQ implementation. This is to be expected since its remove_min() time complexity is O(log n) compared to the O(n^2)
+of the unsored list. This increase from remove_min is great enough to offset the large amount of edges found in the graph
+    
+
+
+Question Six
+Significant Data Points:
+At position [25][25] PQDijkstra took: 5.498486042022705  Specific Path Dijkstras took: 0.08099627494812012
+At position [50][50] PQDijkstra took: 18.502321243286133  Specific Path Dijkstras took: 0.5120961666107178
+At position [75][75] PQDijkstra took: 94.352956533432  Specific Path Dijkstras took: 1.5361576080322266
+At position [100][100] PQDijkstra took: 259.19565987586975  Specific Path Dijkstras took: 4.0578155517578125
+
+As we can see from the results the PQ algorithm took much longer from the beginning and continued to slow down much faster that 
+the unsorted list APQ implementation. This is likely because of the amount of remove_min calls to open. Since we were not always 
+getting a node which had not been closed we had search the unsorted list multiple times before being able find a min path for A
+node. This problem would only get worse as the size increased.
+
+=---------------------Question Three Data--------------------------=
+
+n and m = 4 average time = 0.0 average path length = 4.0
+n and m = 5 average time = 0.00020000934600830078 average path length = 4.0 
+n and m = 6 average time = 9.984970092773438e-05 average path length = 6.0  
+n and m = 7 average time = 0.00039987564086914064 average path length = 6.0 
+n and m = 8 average time = 0.0003996610641479492 average path length = 8.2  
+n and m = 9 average time = 0.0006000757217407227 average path length = 8.0  
+n and m = 10 average time = 0.0006713390350341797 average path length = 10.0
+n and m = 11 average time = 0.0007999897003173828 average path length = 10.0
+n and m = 12 average time = 0.0009999752044677734 average path length = 12.4
+n and m = 13 average time = 0.0010996341705322265 average path length = 12.0
+n and m = 14 average time = 0.001500082015991211 average path length = 14.4 
+n and m = 15 average time = 0.0020111083984375 average path length = 14.0   
+n and m = 16 average time = 0.002120089530944824 average path length = 16.0 
+n and m = 17 average time = 0.0022005558013916014 average path length = 16.2
+n and m = 18 average time = 0.0027082204818725587 average path length = 18.2
+n and m = 19 average time = 0.003011131286621094 average path length = 18.4 
+n and m = 20 average time = 0.003299975395202637 average path length = 20.4 
+n and m = 21 average time = 0.004016351699829101 average path length = 20.2 
+n and m = 22 average time = 0.004430055618286133 average path length = 22.2 
+n and m = 23 average time = 0.004922676086425781 average path length = 22.2 
+n and m = 24 average time = 0.0058202981948852536 average path length = 24.2
+n and m = 25 average time = 0.006014442443847657 average path length = 25.0 
+n and m = 26 average time = 0.007026553153991699 average path length = 26.2 
+n and m = 27 average time = 0.0082503080368042 average path length = 26.6   
+n and m = 28 average time = 0.008530092239379884 average path length = 28.8 
+n and m = 29 average time = 0.009450030326843262 average path length = 28.2 
+n and m = 30 average time = 0.01021592617034912 average path length = 30.6  
+n and m = 31 average time = 0.01185469627380371 average path length = 30.8
+n and m = 32 average time = 0.012139391899108887 average path length = 32.6
+n and m = 33 average time = 0.013246893882751465 average path length = 32.6
+n and m = 34 average time = 0.014557218551635743 average path length = 35.6
+n and m = 35 average time = 0.015507841110229492 average path length = 35.2
+n and m = 36 average time = 0.01681628227233887 average path length = 36.8
+n and m = 37 average time = 0.018093323707580565 average path length = 37.4
+n and m = 38 average time = 0.019951057434082032 average path length = 38.8
+n and m = 39 average time = 0.02115325927734375 average path length = 39.6
+n and m = 40 average time = 0.02267608642578125 average path length = 41.6
+n and m = 41 average time = 0.024117445945739745 average path length = 41.4
+n and m = 42 average time = 0.025780534744262694 average path length = 43.4
+n and m = 43 average time = 0.027205491065979005 average path length = 43.2
+n and m = 44 average time = 0.028852415084838868 average path length = 45.6
+n and m = 45 average time = 0.03132028579711914 average path length = 45.0
+n and m = 46 average time = 0.035718011856079104 average path length = 47.8
+n and m = 47 average time = 0.03607640266418457 average path length = 47.6
+n and m = 48 average time = 0.0378281831741333 average path length = 49.4
+n and m = 49 average time = 0.03972136974334717 average path length = 49.8
+n and m = 50 average time = 0.04260516166687012 average path length = 52.0
+n and m = 51 average time = 0.043998098373413085 average path length = 50.8
+n and m = 52 average time = 0.0473386287689209 average path length = 54.2
+n and m = 53 average time = 0.050525879859924315 average path length = 53.6
+n and m = 54 average time = 0.052742409706115725 average path length = 57.0
+n and m = 55 average time = 0.05665543079376221 average path length = 55.6
+n and m = 56 average time = 0.0597794771194458 average path length = 59.2
+n and m = 57 average time = 0.06231865882873535 average path length = 58.0
+n and m = 58 average time = 0.0648263692855835 average path length = 60.6
+n and m = 59 average time = 0.07197096347808837 average path length = 59.0
+n and m = 60 average time = 0.07155702114105225 average path length = 61.8
+n and m = 61 average time = 0.0768049955368042 average path length = 62.2
+n and m = 62 average time = 0.07832419872283936 average path length = 64.4
+n and m = 63 average time = 0.08547840118408204 average path length = 64.2
+n and m = 64 average time = 0.08733537197113037 average path length = 66.0
+n and m = 65 average time = 0.091735577583313 average path length = 66.4
+n and m = 66 average time = 0.09460663795471191 average path length = 67.2
+n and m = 67 average time = 0.0990828275680542 average path length = 69.4
+n and m = 68 average time = 0.10336616039276122 average path length = 70.2
+n and m = 69 average time = 0.10832381248474121 average path length = 70.4
+n and m = 70 average time = 0.11377053260803223 average path length = 73.4
+n and m = 71 average time = 0.11874926090240479 average path length = 72.8
+n and m = 72 average time = 0.12400059700012207 average path length = 73.8
+n and m = 73 average time = 0.12584261894226073 average path length = 73.6
+n and m = 74 average time = 0.13040785789489745 average path length = 75.4
+n and m = 75 average time = 0.1377495288848877 average path length = 77.6
+n and m = 76 average time = 0.14081649780273436 average path length = 77.8
+n and m = 77 average time = 0.14870328903198243 average path length = 78.4
+n and m = 78 average time = 0.15488815307617188 average path length = 81.0
+n and m = 79 average time = 0.16026637554168702 average path length = 80.6
+n and m = 80 average time = 0.16316144466400145 average path length = 82.6
+n and m = 81 average time = 0.1740483045578003 average path length = 82.2
+n and m = 82 average time = 0.19357938766479493 average path length = 86.4
+n and m = 83 average time = 0.20795388221740724 average path length = 85.6
+n and m = 84 average time = 0.22458178997039796 average path length = 86.4
+n and m = 85 average time = 0.23788588047027587 average path length = 88.8
+n and m = 86 average time = 0.21645724773406982 average path length = 89.2
+n and m = 87 average time = 0.22655317783355713 average path length = 89.8
+n and m = 88 average time = 0.24066176414489746 average path length = 92.6
+n and m = 89 average time = 0.2396310567855835 average path length = 89.6
+n and m = 90 average time = 0.24177243709564208 average path length = 93.4
+n and m = 91 average time = 0.2626776218414307 average path length = 93.6
+n and m = 92 average time = 0.2552958488464355 average path length = 97.2
+n and m = 93 average time = 0.2638423204421997 average path length = 94.4
+n and m = 94 average time = 0.27026968002319335 average path length = 97.4
+n and m = 95 average time = 0.27906026840209963 average path length = 98.2
+n and m = 96 average time = 0.28651278018951415 average path length = 101.4
+n and m = 97 average time = 0.3125201940536499 average path length = 99.8
+n and m = 98 average time = 0.30929226875305177 average path length = 102.0
+n and m = 99 average time = 0.309458327293396 average path length = 101.0
+n and m = 100 average time = 0.32423183917999265 average path length = 104.6
+n and m = 101 average time = 0.3379925012588501 average path length = 103.2
+n and m = 102 average time = 0.3398099184036255 average path length = 107.2
+n and m = 103 average time = 0.3545628547668457 average path length = 107.8
+n and m = 104 average time = 0.36064255237579346 average path length = 107.6
+n and m = 105 average time = 0.3937634706497192 average path length = 106.8
+n and m = 106 average time = 0.4038351774215698 average path length = 109.0
+n and m = 107 average time = 0.4072946786880493 average path length = 110.0
+n and m = 108 average time = 0.40777266025543213 average path length = 111.6
+n and m = 109 average time = 0.4253200054168701 average path length = 112.6
+n and m = 110 average time = 0.43232088088989257 average path length = 115.8
+n and m = 111 average time = 0.44357287883758545 average path length = 115.0
+n and m = 112 average time = 0.45577068328857423 average path length = 116.0
+n and m = 113 average time = 0.47278285026550293 average path length = 116.0
+n and m = 114 average time = 0.4791844844818115 average path length = 116.0
+n and m = 115 average time = 0.49227375984191896 average path length = 118.4
+n and m = 116 average time = 0.5074947595596313 average path length = 120.6
+n and m = 117 average time = 0.5275120735168457 average path length = 121.2
+n and m = 118 average time = 0.5362640857696533 average path length = 123.8
+n and m = 119 average time = 0.5617528915405273 average path length = 121.4
+n and m = 120 average time = 0.5622331142425537 average path length = 125.2
+n and m = 121 average time = 0.5871647596359253 average path length = 125.4
+n and m = 122 average time = 0.5879278898239135 average path length = 126.8
+n and m = 123 average time = 0.6055412530899048 average path length = 128.4
+n and m = 124 average time = 0.6051367044448852 average path length = 130.0
+
+
+
+
+
+
+
+
+=---------------------Question Four Data--------------------------=
+At position [25][25] Specific Path Dijkstras took: 0.08099627494812012 All Nodes Dijkstras took: 19.740354537963867  -> diff: -19.659358263015747
+At position [50][50] Specific Path Dijkstras took: 0.5120961666107178 All Nodes Dijkstras took: 20.31655192375183  -> diff: -19.804455757141113
+At position [75][75] Specific Path Dijkstras took: 1.5361576080322266 All Nodes Dijkstras took: 20.994757652282715  -> diff: -19.45860004425049
+At position [100][100] Specific Path Dijkstras took: 3.461350679397583 All Nodes Dijkstras took: 22.219703912734985  -> diff: -18.758353233337402
+At position [125][125] Specific Path Dijkstras took: 7.577319145202637 All Nodes Dijkstras took: 24.21375560760498  -> diff: -16.636436462402344
+At position [150][150] Specific Path Dijkstras took: 12.36386489868164 All Nodes Dijkstras took: 26.552520036697388  -> diff: -14.188655138015747
+At position [175][175] Specific Path Dijkstras took: 19.35288691520691 All Nodes Dijkstras took: 29.71923804283142  -> diff: -10.366351127624512
+At position [200][200] Specific Path Dijkstras took: 29.335437774658203 All Nodes Dijkstras took: 33.19822692871094  -> diff: -3.8627891540527344
+At position [225][225] Specific Path Dijkstras took: 36.09759473800659 All Nodes Dijkstras took: 37.26888585090637  -> diff: -1.1712911128997803
+At position [225][225] Specific Path Dijkstras took: 35.35314583778381 All Nodes Dijkstras took: 36.56753325462341  -> diff: -1.2143874168395996
+At position [250][250] Specific Path Dijkstras took: 39.03424143791199 All Nodes Dijkstras took: 38.72389817237854  -> diff: 0.31034326553344727
+At position [275][275] Specific Path Dijkstras took: 36.35738682746887 All Nodes Dijkstras took: 36.98683214187622  -> diff: -0.6294453144073486
+At position [300][300] Specific Path Dijkstras took: 32.91845154762268 All Nodes Dijkstras took: 33.11748385429382  -> diff: -0.19903230667114258
+At position [325][325] Specific Path Dijkstras took: 28.888497829437256 All Nodes Dijkstras took: 29.251873016357422  -> diff: -0.363375186920166
+At position [350][350] Specific Path Dijkstras took: 26.285877466201782 All Nodes Dijkstras took: 26.724612951278687  -> diff: -0.4387354850769043
+At position [375][375] Specific Path Dijkstras took: 24.317049503326416 All Nodes Dijkstras took: 23.695666790008545  -> diff: 0.6213827133178711
+At position [400][400] Specific Path Dijkstras took: 22.413448810577393 All Nodes Dijkstras took: 22.398523330688477  -> diff: 0.014925479888916016
+At position [425][425] Specific Path Dijkstras took: 21.10389757156372 All Nodes Dijkstras took: 21.5784010887146  -> diff: -0.4745035171508789
+At position [450][450] Specific Path Dijkstras took: 20.54499578475952 All Nodes Dijkstras took: 20.703905820846558  -> diff: -0.15891003608703613
+
+
+
+
+=---------------------Question Five Data--------------------------=
+
+At position [25][25] Unsorted List APQ Dijkstras took: 0.08700275421142578 Binary Heap APQ Dijkstras took: 0.060999155044555664  -> diff: 0.026003599166870117
+At position [50][50] Unsorted List APQ Dijkstras took: 0.5110268592834473 Binary Heap APQ Dijkstras took: 0.2499990463256836  -> diff: 0.26102781295776367
+At position [75][75] Unsorted List APQ Dijkstras took: 1.6423745155334473 Binary Heap APQ Dijkstras took: 0.6540324687957764  -> diff: 0.9883420467376709
+At position [100][100] Unsorted List APQ Dijkstras took: 4.0578155517578125 Binary Heap APQ Dijkstras took: 1.332395315170288  -> diff: 2.7254202365875244
+At position [125][125] Unsorted List APQ Dijkstras took: 6.9188292026519775 Binary Heap APQ Dijkstras took: 2.065002679824829  -> diff: 4.853826522827148
+At position [150][150] Unsorted List APQ Dijkstras took: 12.739469289779663 Binary Heap APQ Dijkstras took: 3.45212459564209  -> diff: 9.287344694137573
+At position [175][175] Unsorted List APQ Dijkstras took: 20.64204239845276 Binary Heap APQ Dijkstras took: 5.642696857452393  -> diff: 14.999345541000366
+At position [200][200] Unsorted List APQ Dijkstras took: 33.11456227302551 Binary Heap APQ Dijkstras took: 8.222901344299316  -> diff: 24.891660928726196
+At position [225][225] Unsorted List APQ Dijkstras took: 40.3842933177948 Binary Heap APQ Dijkstras took: 9.217137336730957  -> diff: 31.167155981063843
+
+
+=---------------------Question Six Data--------------------------=
+At position [25][25] PQDijkstra took: 5.498486042022705
+At position [50][50] PQDijkstra took: 18.502321243286133
+At position [75][75] PQDijkstra took: 94.352956533432
+At position [100][100] PQDijkstra took: 259.19565987586975
